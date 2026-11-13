@@ -34,9 +34,6 @@ void initialize() {
     pros::lcd::initialize(); // initialize brain screen
 	pros::lcd::print(3, "CALIBRATING");
     chassis.calibrate(); // calibrate sensors
-	pros::delay(5000);
-	pros::lcd::clear_line(3);
-	displayControlsSelector();
 }
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -236,6 +233,6 @@ void toon(){
  */
 void opcontrol() {
 	while (true) {
-		redNear();
+		skills();
 	}
 }
