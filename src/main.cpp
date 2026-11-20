@@ -233,6 +233,6 @@ void toon(){
  */
 void opcontrol() {
 	while (true) {
-		skills();
+		testAuton();
 	}
 }

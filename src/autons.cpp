@@ -3,18 +3,15 @@
 #include "api.h"
 
 void testAuton() {
-    //chassis.setPose(0, 0, 0);
-
-    //chassis.moveToPoint(0, 24, 10000, {.maxSpeed = 60});
-
-    //chassis.turnToHeading(90, 10000);
-
-    //chassis.turnToHeading(90, 127, {.maxSpeed = 127});
-
-    //chassis.swingToHeading(45, lemlib::DriveSide::RIGHT, 750, {.maxSpeed = 127
+  chassis.setPose(0, 0, 0);
+  for (int i = 0; i < 400; i++) {  // about 20 seconds
+    lemlib::Pose p = chassis.getPose();
+    pros::lcd::print(0, "X: %.1f", p.x);
+    pros::lcd::print(1, "Y: %.1f", p.y);
+    pros::lcd::print(2, "Theta: %.1f", p.theta);
+    pros::delay(50);
+  }
 }
-
-
 
 void printTemp() {
     while (true) {
@@ -32,16 +29,16 @@ void printTemp() {
 void redNear() {
   chassis.setPose(0, 0, 0);
  // ---- 1: hit the yellow bar twice (the robot starts with its front against the bar) ----
-  /*for (int i = 0; i < 2; i++) {
+  for (int i = 0; i < 2; i++) {
     chassis.tank(-90, -90, true);  // back off from the bar
     pros::delay(250);
     chassis.tank(127, 127, true);  // ram it at full power
-    pros::delay(450);*/
+    pros::delay(450);
 
   chassis.tank(0, 0, true);
   chassis.setPose(0, 0, 0);  // pressed against the bar again = back at the start, so fix the odometry
- 
-  // ---- 2: to the red goal ----
+  }
+  /* ---- 2: to the red goal ----
   chassis.moveToPose(11.4, 9.9, 49, 2000);
   chassis.waitUntilDone();
   // (place a piece here later)
@@ -66,7 +63,7 @@ void redNear() {
 
   // ---- 5: to the red zone in the bottom-left corner ----
   chassis.moveToPose(48.0, 1.0, 124, 2000);
-  chassis.waitUntilDone();
+  chassis.waitUntilDone(); */
 }
 
 void redFar() {}
@@ -78,5 +75,6 @@ void blueFar() {}
 void skills() {
   chassis.setPose(0, 0, 0);
   chassis.tank(0, 0, true);
-  chassis.moveToPose(1, 1, 90, 2000);
+  chassis.moveToPose(0, 10, 0, 1000);
+  chassis.waitUntilDone();
 }
