@@ -3,16 +3,14 @@
 #include "api.h"
 
 void testAuton() {
-    chassis.setPose(0, 0, 0);
-    while (true) {
-        auto pose = chassis.getPose();
-
-        pros::lcd::set_text(1, "X: " + std::to_string(pose.x));
-        pros::lcd::set_text(2, "Y: " + std::to_string(pose.y));
-        pros::lcd::set_text(3, "Heading: " + std::to_string(pose.theta));
-
-        pros::delay(100);
-    }
+  chassis.setPose(0, 0, 0);
+  while (true) {
+    lemlib::Pose pose = chassis.getPose();
+    pros::lcd::set_text(1, "X: %f", pose.x);
+    pros::lcd::set_text(2, "Y: %f", pose.y);
+    pros::lcd::set_text(3, "Theta: %f\n", pose.theta);
+    pros::delay(100);
+  }
 }
 
 void printTemp() {
