@@ -2,7 +2,7 @@
 #include "main.h"
 #include "api.h"
 
-void autonomous() {
+void testAuton() {
     chassis.setPose(0, 0, 0);
     while (true) {
         auto pose = chassis.getPose();
