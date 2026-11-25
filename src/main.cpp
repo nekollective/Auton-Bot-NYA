@@ -233,6 +233,7 @@ void toon(){
  */
 void opcontrol() {
 	while (true) {
+		pros::lcd::clear_line(3);
 		testAuton();
 	}
 }

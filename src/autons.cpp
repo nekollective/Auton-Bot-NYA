@@ -2,15 +2,17 @@
 #include "main.h"
 #include "api.h"
 
-void testAuton() {
-  chassis.setPose(0, 0, 0);
-  for (int i = 0; i < 400; i++) {  // about 20 seconds
-    lemlib::Pose p = chassis.getPose();
-    pros::lcd::print(0, "X: %.1f", p.x);
-    pros::lcd::print(1, "Y: %.1f", p.y);
-    pros::lcd::print(2, "Theta: %.1f", p.theta);
-    pros::delay(50);
-  }
+void autonomous() {
+    chassis.setPose(0, 0, 0);
+    while (true) {
+        auto pose = chassis.getPose();
+
+        pros::lcd::set_text(1, "X: " + std::to_string(pose.x));
+        pros::lcd::set_text(2, "Y: " + std::to_string(pose.y));
+        pros::lcd::set_text(3, "Heading: " + std::to_string(pose.theta));
+
+        pros::delay(100);
+    }
 }
 
 void printTemp() {
@@ -59,7 +61,7 @@ void redNear() {
  
   chassis.moveToPose(25.1, 16.3, 92, 2000);
   chassis.waitUntilDone();
-  // (place a piece here later)
+   (place a piece here later)
 
   // ---- 5: to the red zone in the bottom-left corner ----
   chassis.moveToPose(48.0, 1.0, 124, 2000);
