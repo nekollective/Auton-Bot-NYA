@@ -4,14 +4,8 @@
 
 void testAuton() {
   chassis.setPose(0, 0, 0);
-  while (true) {
-    lemlib::Pose pose = chassis.getPose();
-    pros::lcd::set_text(1, "X: %f", pose.x);
-    pros::lcd::set_text(2, "Y: %f", pose.y);
-    pros::lcd::set_text(3, "Theta: %f\n", pose.theta);
-    pros::delay(100);
+  chassis.moveToPose(0,20, 0, 1000);
   }
-}
 
 void printTemp() {
     while (true) {
@@ -74,7 +68,6 @@ void blueFar() {}
 
 void skills() {
   chassis.setPose(0, 0, 0);
-  chassis.tank(0, 0, true);
-  chassis.moveToPose(0, 10, 0, 1000);
+
   chassis.waitUntilDone();
 }
